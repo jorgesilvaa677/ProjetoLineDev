@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jorge Silva | Front-end Developer | LineDev</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://www.fontspace.com/Orbitron-font-f31139" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1bd639',
+                        dark: '#000000',
+                        light: '#ffffff',
+                        gray: {
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#2a2a2a'
+                        }
+                    },
+                    fontFamily: {
+                        'Orbitron': ['Orbitron', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'gradient': 'gradient 8s ease infinite',
+                        'fade-in': 'fade-in 1s ease-out'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(27, 214, 57, 0.5)' },
+                            '50%': { boxShadow: '0 0 40px rgba(27, 214, 57, 0.8)' }
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' }
+                        },
+                        'fade-in': {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'gradient-grid': 'linear-gradient(rgba(27, 214, 57, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(27, 214, 57, 0.1) 1px, transparent 1px)'
+                    },
+                    backgroundSize: {
+                        'grid': '40px 40px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #1bd639;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #16b82f;
+        }
+        
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loader-content {
+            text-align: center;
+        }
+        
+        .loader-logo {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #1bd639;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+        
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(27, 214, 57, 0.2);
+            border-radius: 50%;
+            border-top-color: #1bd639;
+            animation: spin 1.2s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loader-text {
+            color: #ffffff;
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .dot {
+            display: inline-block;
+            animation: dot-blink 1.5s infinite;
+        }
+        
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes dot-blink {
+            0%, 20% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        /* Glass Effect */
+        .glass {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(27, 214, 57, 0.1);
+        }
+        
+        /* Neon Glow */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(27, 214, 57, 0.7), 
+                         0 0 20px rgba(27, 214, 57, 0.5),
+                         0 0 30px rgba(27, 214, 57, 0.3);
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 15px rgba(27, 214, 57, 0.5),
+                       inset 0 0 15px rgba(27, 214, 57, 0.1);
+        }
+        
+        /* Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(27, 214, 57, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(27, 214, 57, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(90deg, #1bd639, #ffffff, #1bd639);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 4s linear infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .loader-logo {
+                font-size: 2rem;
+            }
+            
+            .loader-spinner {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .section-title {
+                font-size: 2rem !important;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .loader-logo {
+                font-size: 1.8rem;
+            }
+            
+            .loader-text {
+                font-size: 1rem;
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+     <header class="fixed top-0 left-0 w-full z-40 py-4 px-4 md:px-8 glass">
+        <div class="container mx-auto">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="index.html" class="text-2xl md:text-3xl font-bold text-primary neon-text">
+                    <span class="text-light">LINE</span>DEV
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 px-4 md:px-8 bg-gray-800/30">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-primary section-title" data-aos="fade-up">
+                MEU <span class="text-light">PORTFÓLIO</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-gray-800 rounded-2xl overflow-hidden border border-gray-700 hover:border-primary transition-all duration-300 hover:scale-105 group" data-aos="fade-up">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Ecommerce.png" 
+                             alt="E-commerce Moderno" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-light mb-2">Landing Page</h3>
+                        <p class="text-gray-300 mb-4">
+                            Pagina de vendas focada em uma chamada para ação, projetada para maximizar conversões e engajamento do usuário.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-700 text-primary text-sm px-3 py-1 rounded-full">HTML5</span>
+                            <span class="bg-gray-700 text-primary text-sm px-3 py-1 rounded-full">CSS3</span>
+                            <span class="bg-gray-700 text-primary text-sm px-3 py-1 rounded-full">JavaScript</span>
+                        </div>
+                        <a href="https://menteantansiedade.netlify.app/" class="text-primary font-bold flex items-center">
+                            Ver Projeto <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="bg-gray-800 rounded-2xl overflow-hidden border border-gray-700 hover:border-primary transition-all duration-300 hover:scale-105 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Analise.png" 
+                             alt="Dashboard Analytics" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-light mb-2">Dashboard Analytics</h3>
+                        <p class="text-gray-300 mb-4">
+                            Dashboard interativo para visualização de dados com gráficos dinâmicos e filtros avançados.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-700 text-primary text-sm px-3 py-1 rounded-full">JavaScript</span>
+                            <span class="bg-gray-700 text-primary text-sm px-3 py-1 rounded-full">Chart.js</span>
+                            <span class="bg-gray-700 text-primary text-sm px-3 py-1 rounded-full">HTML5</span>
+                        </div>
+                        <a href="#" class="text-primary font-bold flex items-center">
+                            Ver Projeto <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="bg-gray-800 rounded-2xl overflow-hidden border border-gray-700 hover:border-primary transition-all duration-300 hover:scale-105 group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Finanças.png" 
+                             alt="App de Finanças" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-light mb-2">Simulador de Investimentos</h3>
+                        <p class="text-gray-300 mb-4">
+                            Simulador interativo para calcular o retorno de investimentos com base em diferentes cenários e taxas de juros.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-700 text-primary text-sm px-3 py-1 rounded-full">JavaScript</span>
+                            <span class="bg-gray-700 text-primary text-sm px-3 py-1 rounded-full">HTML5</span>
+                            <span class="bg-gray-700 text-primary text-sm px-3 py-1 rounded-full">CSS3</span>
+                        </div>
+                        <a href="https://simuladorinvestimentos.netlify.app/" class="text-primary font-bold flex items-center">
+                            Ver Projeto <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="pag2.html" class="inline-block bg-transparent text-primary font-bold py-3 px-8 rounded-lg hover:bg-primary hover:text-dark border-2 border-primary transition-all duration-300 text-lg">
+                    VER MAIS PROJETOS
+                </a>
+                <p>Em manutenção</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 md:px-8">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-primary section-title" data-aos="fade-up">
+                ENTRE EM <span class="text-light">CONTATO</span>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <p class="text-gray-300 text-center text-xl mb-12" data-aos="fade-up">
+                    Vamos conversar sobre seu projeto! Entre em contato através das minhas redes sociais ou envie um email diretamente.
+                </p>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/s.linedev/" target="_blank" 
+                       class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-primary transition-all duration-300 hover:scale-105 text-center group" 
+                       data-aos="zoom-in">
+                        <div class="text-primary text-4xl mb-4 group-hover:text-5xl transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <h4 class="text-light font-bold">Instagram</h4>
+                    </a>
+                    
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/5538999476544" target="_blank" 
+                       class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-primary transition-all duration-300 hover:scale-105 text-center group" 
+                       data-aos="zoom-in" data-aos-delay="100">
+                        <div class="text-primary text-4xl mb-4 group-hover:text-5xl transition-all duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h4 class="text-light font-bold">WhatsApp</h4>
+                    </a>
+                    
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com/in/jorge-eduardo-rocha-silva-286656208" target="_blank" 
+                       class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-primary transition-all duration-300 hover:scale-105 text-center group" 
+                       data-aos="zoom-in" data-aos-delay="200">
+                        <div class="text-primary text-4xl mb-4 group-hover:text-5xl transition-all duration-300">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <h4 class="text-light font-bold">LinkedIn</h4>
+                    </a>
+                    
+                    <!-- GitHub -->
+                    <a href="https://github.com/jorgesilvaa677" target="_blank" 
+                       class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-primary transition-all duration-300 hover:scale-105 text-center group" 
+                       data-aos="zoom-in" data-aos-delay="300">
+                        <div class="text-primary text-4xl mb-4 group-hover:text-5xl transition-all duration-300">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <h4 class="text-light font-bold">GitHub</h4>
+                    </a>
+                    
+                    <!-- Email -->
+                    <a href="mailto:jorge.ersilva1@gmail.com" 
+                       class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-primary transition-all duration-300 hover:scale-105 text-center group" 
+                       data-aos="zoom-in" data-aos-delay="400">
+                        <div class="text-primary text-4xl mb-4 group-hover:text-5xl transition-all duration-300">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4 class="text-light font-bold">Email</h4>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-4 md:px-8 bg-gray-800 border-t border-gray-700">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="text-3xl font-bold text-primary">
+                        <span class="text-light">LINE</span>DEV
+                    </div>
+                    <p class="text-gray-400 mt-2">Transformando ideias em experiências digitais excepcionais.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="https://instagram.com/s.linedev/" target="_blank" class="text-gray-400 hover:text-primary text-2xl transition-colors duration-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/jorge-eduardo-rocha-silva-286656208" target="_blank" class="text-gray-400 hover:text-primary text-2xl transition-colors duration-300">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/jorgesilvaa677" target="_blank" class="text-gray-400 hover:text-primary text-2xl transition-colors duration-300">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:jorge.ersilva1@gmail.com" class="text-gray-400 hover:text-primary text-2xl transition-colors duration-300">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    &copy; <span id="currentYear"></span> Jorge Silva - LineDev. Todos os direitos reservados.
+                </p>
+                <p class="text-gray-500 text-sm mt-2">
+                    Desenvolvido com <i class="fas fa-heart text-primary"></i> e as melhores tecnologias front-end
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary text-dark p-3 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 z-30 hidden">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Scripts -->
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: false,
+            offset: 100
+        });
+        
+        // DOM Ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Loading screen
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 1500);
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeMobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('#mobileMenu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+            
+            // Back to top button
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('hidden');
+                } else {
+                    backToTopBtn.classList.add('hidden');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Header scroll effect
+            const header = document.querySelector('header');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('bg-gray-800/90');
+                } else {
+                    header.classList.remove('bg-gray-800/90');
+                }
+            });
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Skill items hover effect enhancement
+            document.querySelectorAll('.skill-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('i');
+                    icon.style.transform = 'scale(1.2)';
+                    icon.style.transition = 'transform 0.3s ease';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('i');
+                    icon.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
